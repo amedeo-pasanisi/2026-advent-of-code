@@ -5,7 +5,7 @@ Analyze your list of IDs.
 What do you get if you multiply together the three IDs which appear most often?
 '''
 
-input='''
+data = '''
 839
 144
 413
@@ -2023,27 +2023,16 @@ input='''
 810
 '''
 
-# PART 1
-
-ids = []
-for string_number in input.split():
-    ids += [int(string_number)]
-
 repetitions = {}
-for id in ids:
-    repetitions[id] = repetitions.get(id, 0) + 1
-top3 = sorted(repetitions, key=repetitions.get, reverse=True)[:3]
+for num in map(int, data.split()):
+    repetitions[num] = repetitions.get(num, 0) + 1
 
-result1 = 1
-for n in top3:
-    result1 *= n
-print(result1)
+ordered = sorted(repetitions, key=repetitions.get)
+
+# PART 1
+a, b, c = ordered[-3:]
+print(a * b * c)
 
 # PART 2
-
-last3 = sorted(repetitions, key=repetitions.get)[:3]
-result2 = 1
-for n in last3:
-    result2 *= n
-print(result2)
-
+a, b, c = ordered[:3]
+print(a * b * c)
